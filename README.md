@@ -10,6 +10,21 @@ This repository provides a **practical, enterprise-ready reference architecture*
 - This repo is self-contained: principles, patterns, governance policies, diagrams, and standards/specs (e.g., tool contract standard + schemas).
 - A companion implementation repo (`ai-reference-implementation`) exists with runnable sample code — see its own README for details.
 
+## Reference baseline and verification
+
+This repository defines the target architecture, not a claim of production deployment or compliance certification. The [reference implementation](https://github.com/jk1224-23/ai-reference-implementation) demonstrates a deliberately limited control-plane slice. The [starter kit](https://github.com/jk1224-23/ai-starter-kit) is the entry point for adopting both.
+
+| Control | Required architecture behavior | Evidence to verify before production |
+|---|---|---|
+| Identity and authorization | Bind the authenticated principal, subject, agent and tool permissions; recheck at execution. | Cross-subject denial, expired credentials and revoked entitlements. |
+| Retrieval and memory | Enforce source permissions before retrieval; partition cache and memory by authorization context and invalidate on entitlement or source changes. | Cross-user isolation, stale policy and revocation tests. |
+| Tool execution | Deny unknown decisions and tools; enforce schema, scoped authorization and call budgets outside the model. | Negative tests for unregistered tools, malformed decisions and exhausted budgets. |
+| Human approval | Bind approvals to principal, action, canonical arguments and expiry; revalidate policy immediately before execution. | Missing, mismatched, expired, rejected and replayed approval tests. |
+| Evaluation and audit | Version policies, models, tools and evaluation sets; record redacted decision evidence and apply release gates. | Reproducible regression results, trace correlation and rollback evidence. |
+| Degraded operation | Disable affected capabilities when policy or dependency state cannot be trusted. | Kill-switch and unavailable-policy tests. |
+
+These are acceptance criteria, not assertions that the sample implements every control. See [architecture decisions](./00-overview/architecture-decisions.md) and [evaluation guidance](./05-evaluation-observability/evaluation-and-observability.md) for the design rationale.
+
 ## Doc Conventions
 - Use vendor-neutral language and generic examples only.
 - Keep architecture guidance implementation-agnostic unless explicitly marked as a reference flow.
@@ -85,10 +100,10 @@ The architecture separates concerns across distinct layers:
 ## Design stance (in one paragraph)
 The assistant is **not** a system-of-record and does **not** "do things by itself." It proposes actions, but **policy gates and allowlisted tools** control execution; **RAG is used for explanatory knowledge**; and **human escalation** is mandatory for high-risk intents. Every decision is **traceable and auditable**.
 
-## Production-ready (minimum bar)
+## Production readiness requirements (minimum bar)
 - Tool access is allowlisted and enforced outside the LLM
 - High-risk intents require HITL or explicit approval gates
-- Prompts, tool calls, and policy decisions are trace-logged for audit
+- Redacted prompt/tool metadata and policy decisions are trace-logged for audit; sensitive payloads are excluded by default
 - Safety controls exist (PII/PHI redaction, jailbreak detection, policy denies)
 - Evaluation and operational metrics are defined and monitored (SLOs + guardrail signals)
 
@@ -105,4 +120,4 @@ This repo is part of a larger AI architecture platform:
 | [ai-reference-implementation](https://github.com/jk1224-23/ai-reference-implementation) | ⚙️ Runnable implementation — config-driven policy, tool contracts, working code |
 | [js-reference-architecture](https://github.com/jk1224-23/js-reference-architecture) | 🔧 Production JS/TS reference — backend patterns, session management, scaling |
 
-**Recommended reading order:** Start with [ai-starter-kit](https://github.com/jk1224-23/ai-starter-kit) for the platform overview → [agentlens](https://github.com/jk1224-23/agentlens) for visual patterns → this repo for architecture decisions → [ai-reference-implementation](https://github.com/jk1224-23/ai-reference-implementation) to run it.
+**Recommended reading order:** Start with [ai-starter-kit](https://github.com/jk1224-23/ai-starter-kit) → this repository for design decisions → [ai-reference-implementation](https://github.com/jk1224-23/ai-reference-implementation) for executable reference flows. AgentLens is optional background reading.
