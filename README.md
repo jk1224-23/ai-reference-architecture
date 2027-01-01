@@ -116,8 +116,8 @@ This repo is part of a larger AI architecture platform:
 | Repo | What It Does |
 |------|-------------|
 | [ai-starter-kit](https://github.com/jk1224-23/ai-starter-kit) | 🎯 Platform hub — learning paths and cross-repo roadmap |
-| [agentlens](https://github.com/jk1224-23/agentlens) | 🎨 Animated visual guide — 10 agent patterns, 19 concepts, D3.js diagrams |
+| [Agents, Layer by Layer](https://github.com/jk1224-23/agents-layer-by-layer) | 🎨 Interactive visual guide — nine guides, 147 lessons, React and D3 illustrations |
 | [ai-reference-implementation](https://github.com/jk1224-23/ai-reference-implementation) | ⚙️ Runnable implementation — config-driven policy, tool contracts, working code |
 | [js-reference-architecture](https://github.com/jk1224-23/js-reference-architecture) | 🔧 Production JS/TS reference — backend patterns, session management, scaling |
 
-**Recommended reading order:** Start with [ai-starter-kit](https://github.com/jk1224-23/ai-starter-kit) → this repository for design decisions → [ai-reference-implementation](https://github.com/jk1224-23/ai-reference-implementation) for executable reference flows. AgentLens is optional background reading.
+**Recommended reading order:** Start with [ai-starter-kit](https://github.com/jk1224-23/ai-starter-kit) → this repository for design decisions → [ai-reference-implementation](https://github.com/jk1224-23/ai-reference-implementation) for executable reference flows. Agents, Layer by Layer is optional background reading.
